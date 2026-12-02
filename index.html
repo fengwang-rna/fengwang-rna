@@ -89,7 +89,7 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
 
     <div class="ps">feng@ccgm<em>:~$</em> ls ~</div>
     <div class="out dirs">
-      <a href="#mission">mission.txt</a><a href="#experience">experience/</a><a href="#education">education/</a><a href="#publications">publications.bib</a><a href="#patents">patents/</a><a href="#honors">honors.log</a><a href="#service">service.md</a><a href="#contact">contact</a>
+      <a href="#mission">mission.txt</a><a href="#experience">experience/</a><a href="#education">education/</a><a href="#publications">publications/</a><a href="#patents">patents/</a><a href="#honors">honors.log</a><a href="#contact">contact</a>
     </div>
 
     <section id="mission">
@@ -111,7 +111,7 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
             <span class="yr">2018 – 2022</span><span>Postdoctoral Research Fellow</span>
           </div>
           <ul>
-            <li><b>Technology innovation.</b> Developed TEQUILA-seq for cost-effective targeted isoform profiling and scCirRL-seq for haplotype-resolved single-cell analysis. Contributed to ESPRESSO method development and its long-read datasets. Co-led STRIPE, an isoform-resolved sequencing strategy for rare disease diagnosis and variant interpretation.</li>
+            <li><b>Technology innovation.</b> Developed TEQUILA-seq for cost-effective targeted isoform profiling and scCirRL-seq for haplotype-resolved single-cell analysis.</li>
             <li><b>Leadership.</b> Led an in-lab team advancing long-read RNA sequencing for large-scale clinical cohorts across multiple disease programs.</li>
           </ul>
         </div>
@@ -129,24 +129,25 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
     <section id="education">
       <div class="ps">feng@ccgm<em>:~$</em> ls -l education/</div>
       <div class="out ls">
-        <span class="yr">2010 – 2017</span><span><b>Ph.D., Biochemistry &amp; Molecular Biology</b><br>University of Chinese Academy of Sciences, Shanghai<span class="note">Dissertation: Mechanism and function of alternative splicing regulation in EGF signaling.</span></span>
-        <span class="yr">2006 – 2010</span><span><b>B.E., Bioengineering</b><br>Hubei University, Wuhan<span class="note">Thesis research at the Institute of Biochemistry and Cell Biology, CAS, Shanghai.</span></span>
+        <span class="yr">2010 – 2017</span><span><b>Ph.D., Biochemistry &amp; Molecular Biology</b><br>University of Chinese Academy of Sciences, Shanghai</span>
+        <span class="yr">2006 – 2010</span><span><b>B.E., Bioengineering</b><br>Hubei University, Wuhan</span>
       </div>
     </section>
 
     <section id="publications">
-      <div class="ps">feng@ccgm<em>:~$</em> grep --selected publications.bib</div>
+      <div class="ps">feng@ccgm<em>:~$</em> ls publications/selected/</div>
       <div class="out">
+        <p class="dim"># * joint first author · + joint corresponding author</p>
         <ol class="pubs">
           <li><span><b>Wang F</b>, Xing Y, Lin L. Beyond gene expression: single-cell transcriptomics at isoform resolution. <i class="am">Trends in Genetics</i> 42(8):722–737 (2026). <a href="https://doi.org/10.1016/j.tig.2026.05.013">doi</a></span></li>
-          <li><span>Wang R*, <b>Wang F*</b>, DeBruyne N, … Lin L, Xing Y. Targeted long-read RNA sequencing for rare disease diagnosis and variant interpretation. <i class="am">Science Advances</i> 12(16):eady9895 (2026). <a href="https://doi.org/10.1126/sciadv.ady9895">doi</a><span class="note">* joint first authors · STRIPE</span></span></li>
-          <li><span>Ament IH, DeBruyne N, <b>Wang F</b>+, Lin L+. Long-read RNA sequencing: a transformative technology for exploring transcriptome complexity in human diseases. <i class="am">Molecular Therapy</i> 33(3):883–894 (2025).<span class="note">+ joint corresponding authors</span></span></li>
-          <li><span><b>Wang F*</b>, Xu Y*, Wang R*, … Xing Y, Lin L. TEQUILA-seq: a versatile and low-cost method for targeted long-read RNA sequencing. <i class="am">Nature Communications</i> 14:4760 (2023).<span class="note">* joint first authors · <span class="pk">Top 25 Life &amp; Biological Sciences Articles of 2023</span>, Nature Communications · highlighted in Genomics, Proteomics &amp; Bioinformatics (2024)</span></span></li>
-          <li><span>Gao Y*, <b>Wang F*</b>, Wang R*, … Lin L, Xing Y. ESPRESSO: robust discovery and quantification of transcript isoforms from error-prone long-read RNA-seq data. <i class="am">Science Advances</i> 9(3):eabq5072 (2023).<span class="note">* joint first authors</span></span></li>
-          <li><span><b>Wang F</b>, Fu X, Chen P, … Hui J. SPSB1-mediated hnRNP A1 ubiquitylation regulates alternative splicing and cell migration in EGF signaling. <i class="am">Cell Research</i> 27(4):540–558 (2017).<span class="note">highlighted in Cell Research by Fu X-D (2017)</span></span></li>
+          <li><span>Wang R*, <b>Wang F*</b>, DeBruyne N, … Lin L, Xing Y. Targeted long-read RNA sequencing for rare disease diagnosis and variant interpretation. <i class="am">Science Advances</i> 12(16):eady9895 (2026). <a href="https://doi.org/10.1126/sciadv.ady9895">doi</a></span></li>
+          <li><span>Ament IH, DeBruyne N, <b>Wang F</b>+, Lin L+. Long-read RNA sequencing: a transformative technology for exploring transcriptome complexity in human diseases. <i class="am">Molecular Therapy</i> 33(3):883–894 (2025).</span></li>
+          <li><span><b>Wang F*</b>, Xu Y*, Wang R*, … Xing Y, Lin L. TEQUILA-seq: a versatile and low-cost method for targeted long-read RNA sequencing. <i class="am">Nature Communications</i> 14:4760 (2023).<span class="note"><span class="pk">Top 25 Life &amp; Biological Sciences Articles of 2023, Nature Communications</span></span></span></li>
+          <li><span>Gao Y*, <b>Wang F*</b>, Wang R*, … Lin L, Xing Y. ESPRESSO: robust discovery and quantification of transcript isoforms from error-prone long-read RNA-seq data. <i class="am">Science Advances</i> 9(3):eabq5072 (2023).</span></li>
+          <li><span><b>Wang F</b>, Fu X, Chen P, … Hui J. SPSB1-mediated hnRNP A1 ubiquitylation regulates alternative splicing and cell migration in EGF signaling. <i class="am">Cell Research</i> 27(4):540–558 (2017).</span></li>
         </ol>
       </div>
-      <div class="ps">feng@ccgm<em>:~$</em> grep --other publications.bib</div>
+      <div class="ps">feng@ccgm<em>:~$</em> ls publications/other/</div>
       <div class="out">
         <ol class="pubs" style="counter-reset:p 6">
           <li><span>Liu Z, <b>Wang F</b>, Wang R, … Lin L, Xing Y. NanoTS: a deep learning tool for accurate SNP calling in nanopore long-read transcriptome data. <i class="am">Nature Methods</i> 23(10):1968–1972 (2026). <a href="https://doi.org/10.1038/s41592-026-03225-4">doi</a></span></li>
@@ -163,7 +164,7 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
       <div class="ps">feng@ccgm<em>:~$</em> ls patents/</div>
       <div class="out ls">
         <span class="yr">2023</span><span>Lin L, Xing Y, <b>Wang F</b>. Target enrichment and quantification utilizing isothermally linear-amplified probes. <span class="dim">WO2023086818A1</span></span>
-        <span class="yr">2025</span><span>Xing Y, Lin L, <b>Wang F</b>, Wang R. STRIPE: Sequencing Targeted RNAs Identifies Pathogenic Events. <span class="dim">CHOP invention disclosure · application pending</span></span>
+        <span class="yr">2025</span><span>Xing Y, Lin L, <b>Wang F</b>, Wang R. STRIPE: Sequencing Targeted RNAs Identifies Pathogenic Events. <span class="dim">patent pending</span></span>
       </div>
     </section>
 
@@ -173,18 +174,6 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
         <span class="yr">2024</span><span>Dr. Klaus Hummeler High-Impact Publication Award, CHOP</span>
         <span class="yr">2022</span><span>Best Oral Presentation Award, CCGM Retreat, CHOP</span>
         <span class="yr">2014 – 2015</span><span>Excellent Student Award, University of Chinese Academy of Sciences</span>
-        <span class="yr">2008 – 2010</span><span>First-Class Scholarship for Outstanding Student, Hubei University</span>
-      </div>
-    </section>
-
-    <section id="service">
-      <div class="ps">feng@ccgm<em>:~$</em> cat service.md</div>
-      <div class="out">
-        <ul>
-          <li><b>Mentoring.</b> Supervised 5 research staff and trained 6 graduate and undergraduate students from the University of Pennsylvania.</li>
-          <li><b>Teaching.</b> Teaching assistant in Cell Biology (UCAS, 2011); lab TA in Cell Biology, Microbiology and Fermentation Engineering (Hubei University, 2008 – 2009).</li>
-          <li><b>Ad hoc reviewer.</b> <span class="dim">AJHG · BMC Genomics · Cell Reports · Genome Biology · Genome Research · Genomics, Proteomics &amp; Bioinformatics · Nucleic Acids Research</span></li>
-        </ul>
       </div>
     </section>
 
@@ -194,7 +183,6 @@ footer{color:var(--dim);font-size:13px;margin-top:18px}
         <span class="dim">email</span><span><a href="mailto:WANGF3@chop.edu">WANGF3@chop.edu</a></span>
         <span class="dim">orcid</span><span><a href="https://orcid.org/0000-0001-8346-4692">0000-0001-8346-4692</a></span>
         <span class="dim">github</span><span><a href="https://github.com/Max2W">github.com/Max2W</a></span>
-        <span class="dim">office</span><span>CTRB, Children’s Hospital of Philadelphia, PA</span>
       </div>
     </section>
 
