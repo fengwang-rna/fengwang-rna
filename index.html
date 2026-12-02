@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feng Wang · RNA Biology & Transcriptomics</title>
+<meta name="description" content="Feng Wang, Senior Research Scientist at the Center for Computational & Genomic Medicine, Children's Hospital of Philadelphia. Isoform-resolved RNA biology, long-read transcriptomics and rare disease diagnostics.">
+<meta property="og:title" content="Feng Wang · RNA Biology & Transcriptomics">
+<meta property="og:description" content="Isoform-resolved RNA biology, long-read transcriptomics and rare disease diagnostics.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#030a07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23030a07'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%234dff9a'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal online CV, "digital future" terminal
+   IDEA a shell session on a lab workstation, over a slowly scrolling genome browser
+   PICTURE fixed background: ideogram, ruler, coverage, isoform models, spliced long reads, sequence
+   COLOUR green-black ground, phosphor mint ink, cyan prompt, amber dates, pink for highlights
+   TYPE JetBrains Mono throughout, Space Grotesk for the name
+   LAYOUT one centred terminal window up to 1000px; stacks the two-column rows below 640px */
+:root{--bg:#030a07;--panel:#06140dde;--line:#1d4a33;--ink:#c3ffdd;--dim:#6fbf93;--hi:#4dff9a;--cy:#5fc4ff;--am:#ffd76a;--pk:#ff7ab8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+#genome{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.32;pointer-events:none}
+#genome .pan{animation:pan 140s linear infinite}
+@keyframes pan{to{transform:translateX(var(--shift))}}
+@media(prefers-reduced-motion:reduce){#genome .pan{animation:none}.cur{animation:none!important}}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + clamp(16px,5vw,56px)) clamp(24px,5vw,64px);padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
+.term{border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px #0b2418,0 0 80px #12ff8a12;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0b2016;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#1f5a3c;flex:none}
+.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.body{padding:clamp(16px,3.5vw,36px)}
+section{scroll-margin-top:16px}
+.ps{color:var(--hi);overflow-wrap:anywhere}
+.ps em{color:var(--cy);font-style:normal}
+.out{margin:6px 0 26px}
+.big{font:700 clamp(38px,8vw,80px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#eafff2;text-shadow:0 0 28px #4dff9a55;margin:10px 0 8px}
+.dim{color:var(--dim)}
+.am{color:var(--am)}
+.pk{color:var(--pk)}
+a{color:var(--cy);text-underline-offset:3px}
+a:hover{color:#9fe0ff}
+b{color:#eafff2;font-weight:600}
+p{margin:0 0 10px}
+.dirs{display:flex;flex-wrap:wrap;gap:6px 22px}
+.dirs a{text-decoration:none}
+.dirs a:hover{text-decoration:underline}
+.ls{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 20px}
+.ls>.yr{color:var(--am);white-space:nowrap}
+.job{margin-bottom:14px}
+.job ul,.out ul{margin:6px 0 0;padding-left:0;list-style:none}
+.job li,.out li{padding-left:1.6em;text-indent:-1.6em;margin-bottom:6px}
+.job li::before,.out li::before{content:"-> ";color:var(--dim)}
+ol.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.pubs li{counter-increment:p;display:grid;grid-template-columns:3.2em minmax(0,1fr);margin-bottom:14px}
+ol.pubs li::before{content:"[" counter(p) "]";color:var(--am)}
+.note{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 7px;margin:2px 4px 2px 0;font-size:13px;color:var(--ink)}
+.cur{display:inline-block;width:10px;height:18px;background:var(--hi);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+footer{color:var(--dim);font-size:13px;margin-top:18px}
+@media(max-width:640px){
+  body{font-size:14px}
+  .ls{grid-template-columns:minmax(0,1fr);gap:0}
+  .ls>.yr{margin-top:10px}
+  ol.pubs li{grid-template-columns:2.6em minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<svg id="genome" aria-hidden="true" preserveAspectRatio="xMinYMin slice"></svg>
+
+<main>
+<div class="term" role="document">
+  <div class="bar"><i></i><i></i><i></i><span>feng@ccgm: ~ — bash</span></div>
+  <div class="body">
+
+    <div class="ps">feng@ccgm<em>:~$</em> whoami</div>
+    <div class="out">
+      <div class="big">Feng Wang</div>
+      <div><b>Senior Research Scientist</b></div>
+      <div class="dim">Center for Computational &amp; Genomic Medicine · Children’s Hospital of Philadelphia</div>
+    </div>
+
+    <div class="ps">feng@ccgm<em>:~$</em> ls ~</div>
+    <div class="out dirs">
+      <a href="#mission">mission.txt</a><a href="#experience">experience/</a><a href="#education">education/</a><a href="#publications">publications.bib</a><a href="#patents">patents/</a><a href="#honors">honors.log</a><a href="#service">service.md</a><a href="#contact">contact</a>
+    </div>
+
+    <section id="mission">
+      <div class="ps">feng@ccgm<em>:~$</em> cat mission.txt</div>
+      <div class="out">
+        <p>My research makes <b>isoform-resolved RNA biology</b> actionable for human health: developing transcriptomics technologies that reveal pathogenic transcript diversity, improve variant interpretation for molecular diagnosis, and enable RNA-targeted therapeutics.</p>
+        <div><span class="tag">RNA biology · splicing, RNA surveillance</span><span class="tag">omics method development</span><span class="tag">long-read RNA-seq</span><span class="tag">rare disease diagnostics</span><span class="tag">functional genomics screening</span><span class="tag">ASO therapeutics</span></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="ps">feng@ccgm<em>:~$</em> ls -l experience/</div>
+      <div class="out">
+        <div class="job">
+          <b>Center for Computational &amp; Genomic Medicine, CHOP</b> <span class="dim">· Philadelphia, PA</span>
+          <div class="ls" style="margin-top:6px">
+            <span class="yr">2023 – now</span><span>Senior Research Scientist</span>
+            <span class="yr">2022 – 2023</span><span>Research Associate</span>
+            <span class="yr">2018 – 2022</span><span>Postdoctoral Research Fellow</span>
+          </div>
+          <ul>
+            <li><b>Technology innovation.</b> Developed TEQUILA-seq for cost-effective targeted isoform profiling and scCirRL-seq for haplotype-resolved single-cell analysis. Contributed to ESPRESSO method development and its long-read datasets. Co-led STRIPE, an isoform-resolved sequencing strategy for rare disease diagnosis and variant interpretation.</li>
+            <li><b>Leadership.</b> Led an in-lab team advancing long-read RNA sequencing for large-scale clinical cohorts across multiple disease programs.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <b>IsoTex, Inc.</b> <span class="dim">· Shanghai, China</span>
+          <div class="ls" style="margin-top:6px"><span class="yr">2017 – 2018</span><span>Director of Research &amp; Development</span></div>
+          <ul>
+            <li><b>Liquid biopsy.</b> Led R&amp;D for NGS-based cancer diagnostics using tumor-educated platelet RNA and circulating cell-free RNA.</li>
+            <li><b>Custom engineering.</b> Built an in-house droplet microfluidic platform for single-cell sequencing: chip fabrication, fluidics and sequencing chemistry.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="ps">feng@ccgm<em>:~$</em> ls -l education/</div>
+      <div class="out ls">
+        <span class="yr">2010 – 2017</span><span><b>Ph.D., Biochemistry &amp; Molecular Biology</b><br>University of Chinese Academy of Sciences, Shanghai<span class="note">Dissertation: Mechanism and function of alternative splicing regulation in EGF signaling.</span></span>
+        <span class="yr">2006 – 2010</span><span><b>B.E., Bioengineering</b><br>Hubei University, Wuhan<span class="note">Thesis research at the Institute of Biochemistry and Cell Biology, CAS, Shanghai.</span></span>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="ps">feng@ccgm<em>:~$</em> grep --selected publications.bib</div>
+      <div class="out">
+        <ol class="pubs">
+          <li><span><b>Wang F</b>, Xing Y, Lin L. Beyond gene expression: single-cell transcriptomics at isoform resolution. <i class="am">Trends in Genetics</i> 42(8):722–737 (2026). <a href="https://doi.org/10.1016/j.tig.2026.05.013">doi</a></span></li>
+          <li><span>Wang R*, <b>Wang F*</b>, DeBruyne N, … Lin L, Xing Y. Targeted long-read RNA sequencing for rare disease diagnosis and variant interpretation. <i class="am">Science Advances</i> 12(16):eady9895 (2026). <a href="https://doi.org/10.1126/sciadv.ady9895">doi</a><span class="note">* joint first authors · STRIPE</span></span></li>
+          <li><span>Ament IH, DeBruyne N, <b>Wang F</b>+, Lin L+. Long-read RNA sequencing: a transformative technology for exploring transcriptome complexity in human diseases. <i class="am">Molecular Therapy</i> 33(3):883–894 (2025).<span class="note">+ joint corresponding authors</span></span></li>
+          <li><span><b>Wang F*</b>, Xu Y*, Wang R*, … Xing Y, Lin L. TEQUILA-seq: a versatile and low-cost method for targeted long-read RNA sequencing. <i class="am">Nature Communications</i> 14:4760 (2023).<span class="note">* joint first authors · <span class="pk">Top 25 Life &amp; Biological Sciences Articles of 2023</span>, Nature Communications · highlighted in Genomics, Proteomics &amp; Bioinformatics (2024)</span></span></li>
+          <li><span>Gao Y*, <b>Wang F*</b>, Wang R*, … Lin L, Xing Y. ESPRESSO: robust discovery and quantification of transcript isoforms from error-prone long-read RNA-seq data. <i class="am">Science Advances</i> 9(3):eabq5072 (2023).<span class="note">* joint first authors</span></span></li>
+          <li><span><b>Wang F</b>, Fu X, Chen P, … Hui J. SPSB1-mediated hnRNP A1 ubiquitylation regulates alternative splicing and cell migration in EGF signaling. <i class="am">Cell Research</i> 27(4):540–558 (2017).<span class="note">highlighted in Cell Research by Fu X-D (2017)</span></span></li>
+        </ol>
+      </div>
+      <div class="ps">feng@ccgm<em>:~$</em> grep --other publications.bib</div>
+      <div class="out">
+        <ol class="pubs" style="counter-reset:p 6">
+          <li><span>Liu Z, <b>Wang F</b>, Wang R, … Lin L, Xing Y. NanoTS: a deep learning tool for accurate SNP calling in nanopore long-read transcriptome data. <i class="am">Nature Methods</i> 23(10):1968–1972 (2026). <a href="https://doi.org/10.1038/s41592-026-03225-4">doi</a></span></li>
+          <li><span>DeBruyne N, <b>Wang F</b>, Xu Y, Lin L. Evaluating the potential and limitations of nanopore adaptive sampling for targeted transcriptome sequencing. <i class="am">Genome Biology</i> 26(1):349 (2025).</span></li>
+          <li><span>Ren Z, He J, … <b>Wang F</b>, … Cun Y. Isoform characterization of m6A in single cells identifies its role in RNA surveillance. <i class="am">Nature Communications</i> 16(1):5828 (2025).</span></li>
+          <li><span>Caetano da Silva C, … <b>Wang F</b>, … Liao EC. Functional analysis of ESRP1/2 gene variants and CTNND1 isoforms in orofacial cleft pathogenesis. <i class="am">Communications Biology</i> 7:1040 (2024).</span></li>
+          <li><span>El-Mayta R, … <b>Wang F</b>, … Mitchell MJ. A nanoparticle platform for accelerated in vivo oral delivery screening of nucleic acids. <i class="am">Advanced Therapeutics</i> 4(1):2000111 (2021).</span></li>
+        </ol>
+        <p class="dim"># full record: <a href="https://orcid.org/0000-0001-8346-4692">ORCID 0000-0001-8346-4692</a></p>
+      </div>
+    </section>
+
+    <section id="patents">
+      <div class="ps">feng@ccgm<em>:~$</em> ls patents/</div>
+      <div class="out ls">
+        <span class="yr">2023</span><span>Lin L, Xing Y, <b>Wang F</b>. Target enrichment and quantification utilizing isothermally linear-amplified probes. <span class="dim">WO2023086818A1</span></span>
+        <span class="yr">2025</span><span>Xing Y, Lin L, <b>Wang F</b>, Wang R. STRIPE: Sequencing Targeted RNAs Identifies Pathogenic Events. <span class="dim">CHOP invention disclosure · application pending</span></span>
+      </div>
+    </section>
+
+    <section id="honors">
+      <div class="ps">feng@ccgm<em>:~$</em> cat honors.log</div>
+      <div class="out ls">
+        <span class="yr">2024</span><span>Dr. Klaus Hummeler High-Impact Publication Award, CHOP</span>
+        <span class="yr">2022</span><span>Best Oral Presentation Award, CCGM Retreat, CHOP</span>
+        <span class="yr">2014 – 2015</span><span>Excellent Student Award, University of Chinese Academy of Sciences</span>
+        <span class="yr">2008 – 2010</span><span>First-Class Scholarship for Outstanding Student, Hubei University</span>
+      </div>
+    </section>
+
+    <section id="service">
+      <div class="ps">feng@ccgm<em>:~$</em> cat service.md</div>
+      <div class="out">
+        <ul>
+          <li><b>Mentoring.</b> Supervised 5 research staff and trained 6 graduate and undergraduate students from the University of Pennsylvania.</li>
+          <li><b>Teaching.</b> Teaching assistant in Cell Biology (UCAS, 2011); lab TA in Cell Biology, Microbiology and Fermentation Engineering (Hubei University, 2008 – 2009).</li>
+          <li><b>Ad hoc reviewer.</b> <span class="dim">AJHG · BMC Genomics · Cell Reports · Genome Biology · Genome Research · Genomics, Proteomics &amp; Bioinformatics · Nucleic Acids Research</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="ps">feng@ccgm<em>:~$</em> cat contact</div>
+      <div class="out ls">
+        <span class="dim">email</span><span><a href="mailto:WANGF3@chop.edu">WANGF3@chop.edu</a></span>
+        <span class="dim">orcid</span><span><a href="https://orcid.org/0000-0001-8346-4692">0000-0001-8346-4692</a></span>
+        <span class="dim">github</span><span><a href="https://github.com/Max2W">github.com/Max2W</a></span>
+        <span class="dim">office</span><span>CTRB, Children’s Hospital of Philadelphia, PA</span>
+      </div>
+    </section>
+
+    <div class="ps">feng@ccgm<em>:~$</em> <span class="cur"></span></div>
+  </div>
+</div>
+<footer>last updated: October 2026</footer>
+</main>
+
+<script>
+{
+/* Genome-browser background: ideogram, ruler, coverage, isoform models, spliced reads, sequence */
+const svg=document.getElementById('genome');
+const C={hi:'#4dff9a',cy:'#5fc4ff',am:'#ffd76a',pk:'#ff7ab8',dim:'#2f7a55'};
+const draw=()=>{
+  const W=innerWidth,H=Math.max(innerHeight,screen.height||0),T=W*2; /* tile twice the width so the pan loops */
+  let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let o='';
+  const block=(y0)=>{
+    let g='',y=y0;
+    /* ideogram */
+    g+=`<rect x="0" y="${y}" width="${T}" height="10" rx="5" fill="none" stroke="${C.dim}"/>`;
+    for(let x=0;x<T;){const w=20+r()*90;if(r()>.5)g+=`<rect x="${x}" y="${y}" width="${w}" height="10" fill="${C.dim}" opacity="${.3+r()*.6}"/>`;x+=w;}
+    y+=26;
+    /* ruler */
+    g+=`<line x1="0" y1="${y}" x2="${T}" y2="${y}" stroke="${C.dim}"/>`;
+    for(let x=0;x<T;x+=40)g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-(x%200?4:9)}" stroke="${C.dim}"/>`;
+    y+=24;
+    /* coverage */
+    let d=`M0 ${y+40}`;let v=.2;
+    for(let x=0;x<=T;x+=6){v=Math.max(0,Math.min(1,v+(r()-.5)*.25));d+=`L${x} ${(y+40-v*40).toFixed(1)}`;}
+    g+=`<path d="${d}L${T} ${y+40}Z" fill="${C.hi}" opacity=".35"/>`;
+    y+=58;
+    /* gene models with alternative isoforms */
+    for(let x=40;x<T-300;){
+      const len=280+r()*360,n=4+Math.floor(r()*4),ex=[];
+      for(let i=0;i<n;i++)ex.push([x+len*i/(n-1)-(i==n-1?18:0),10+r()*18]);
+      const iso=2+Math.floor(r()*2),col=r()>.5?C.hi:C.cy;
+      for(let k=0;k<iso;k++){
+        const yy=y+k*18,skip=k?1+Math.floor(r()*(n-2)):-1;
+        g+=`<line x1="${x}" y1="${yy+5}" x2="${x+len}" y2="${yy+5}" stroke="${col}" opacity=".7"/>`;
+        for(let c=x+20;c<x+len-10;c+=34)g+=`<path d="M${c} ${yy+2}l3 3l-3 3" fill="none" stroke="${col}" opacity=".6"/>`;
+        ex.forEach((e,i)=>{if(i!==skip)g+=`<rect x="${e[0]}" y="${yy}" width="${e[1]}" height="10" fill="${k&&i===skip+1?C.pk:col}"/>`;});
+      }
+      x+=len+80+r()*160;
+    }
+    y+=64;
+    /* spliced long reads */
+    for(let row=0;row<5;row++){
+      for(let x=r()*80;x<T-200;){
+        const segs=2+Math.floor(r()*3);let cx=x;
+        for(let q=0;q<segs;q++){const w=30+r()*70;g+=`<rect x="${cx}" y="${y}" width="${w}" height="4" fill="${row%2?C.cy:C.hi}" opacity=".6"/>`;if(q<segs-1){const gap=30+r()*90;g+=`<line x1="${cx+w}" y1="${y+2}" x2="${cx+w+gap}" y2="${y+2}" stroke="${C.dim}" stroke-dasharray="2 3"/>`;cx+=w+gap;}else cx+=w;}
+        x=cx+20+r()*80;
+      }
+      y+=10;
+    }
+    y+=16;
+    /* sequence */
+    let seq='';for(let x=0;x<T;x+=11)seq+='ACGU'[Math.floor(r()*4)];
+    g+=`<text x="0" y="${y+10}" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2.4" fill="${C.am}" opacity=".6">${seq}</text>`;
+    return [g,y+40];
+  };
+  let y=24;
+  while(y<H){const [g,ny]=block(y);o+=g;y=ny+30;}
+  /* repeat the tile once so the pan loops */
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<g class="pan" style="--shift:-${T}px"><g>${o}</g><g transform="translate(${T} 0)">${o}</g></g>`;
+};
+let lastW=0;
+const go=()=>{if(Math.abs(innerWidth-lastW)>40||!lastW){lastW=innerWidth;draw();}};
+const ro=new ResizeObserver(go);ro.observe(document.documentElement);
+go();
+}
+</script>
+</body>
+</html>
